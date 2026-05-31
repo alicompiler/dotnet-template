@@ -4,7 +4,6 @@ WORKDIR /src
 # Copy solution/project files first for layer caching
 COPY *.slnx ./
 COPY Directory.Build.props ./
-COPY Api/*.csproj Api/
 COPY Domain/*.csproj Domain/
 COPY Data/*.csproj Data/
 COPY RestApi.Tests/*.csproj RestApi.Tests/
@@ -22,5 +21,4 @@ WORKDIR /src/Api
 
 EXPOSE 5000
 
-# Use dotnet watch for hot reload in development
-CMD ["dotnet", "watch", "run", "--urls", "http://+:5000"]
+CMD ["dotnet", "run", "--urls", "http://+:5000"]

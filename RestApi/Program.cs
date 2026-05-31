@@ -3,6 +3,7 @@ using RestApi.Setup;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddOpenApi();
+builder.Services.AddControllers();
 
 builder.AddDatabase();
 
