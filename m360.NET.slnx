@@ -1,0 +1,11 @@
+<Solution>
+  <Project Path="GraphqlApi.Tests/GraphqlApi.Tests.csproj" />
+  <Project Path="GraphqlApi/GraphqlApi.csproj" />
+  <Project Path="RestApi/RestApi.csproj" />
+  <Project Path="RestApi.Tests/RestApi.Tests.csproj" />
+  <Project Path="Data.Tests/Data.Tests.csproj" />
+  <Project Path="Data/Data.csproj" />
+  <Project Path="Domain.Tests/Domain.Tests.csproj" />
+  <Project Path="Domain/Domain.csproj" />
+  <Project Path="Shared/Shared.csproj" />
+</Solution>

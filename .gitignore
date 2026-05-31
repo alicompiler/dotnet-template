@@ -1,0 +1,41 @@
+# Build and compilation output
+bin/
+obj/
+*.dll
+*.exe
+*.pdb
+*.log
+
+# IDE and editor files
+.vs/
+.vscode/
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.sln.iml
+*.DotSettings.user
+
+# NuGet and package management
+*.nupkg
+**/packages/*
+!**/packages/build/
+*.nuget.props
+*.nuget.targets
+
+# Environment variables and local configuration
+.env
+.env.local
+appsettings.*.local.json
+
+# Test results and code coverage
+TestResults/
+coverage*.json
+coverage*.xml
+*.coverage
+
+# Operating system files
+.DS_Store
+Thumbs.db
+.csproj.lscache

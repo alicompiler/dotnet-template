@@ -1,0 +1,26 @@
+FROM mcr.microsoft.com/dotnet/sdk:10.0
+WORKDIR /src
+
+# Copy solution/project files first for layer caching
+COPY *.slnx ./
+COPY Directory.Build.props ./
+COPY Api/*.csproj Api/
+COPY Domain/*.csproj Domain/
+COPY Data/*.csproj Data/
+COPY RestApi.Tests/*.csproj RestApi.Tests/
+COPY GraphqlApi.Tests/*.csproj GraphqlApi.Tests/
+COPY Domain.Tests/*.csproj Domain.Tests/
+COPY Data.Tests/*.csproj Data.Tests/
+
+# Restore dependencies
+RUN dotnet restore RestApi/RestApi.csproj
+
+# Copy remaining source
+COPY . .
+
+WORKDIR /src/Api
+
+EXPOSE 5000
+
+# Use dotnet watch for hot reload in development
+CMD ["dotnet", "watch", "run", "--urls", "http://+:5000"]

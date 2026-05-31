@@ -1,0 +1,111 @@
+root = true
+
+[*]
+indent_style = space
+indent_size = 4
+end_of_line = crlf
+charset = utf-8
+trim_trailing_whitespace = true
+insert_final_newline = true
+
+[*.cs]
+dotnet_language_version = latest
+
+
+dotnet_analyzer_diagnostic.severity = error
+dotnet_analyzer_diagnostic.category-Style = error
+dotnet_analyzer_diagnostic.category-Design = error
+dotnet_analyzer_diagnostic.category-Security = error
+
+############################
+# Naming rules
+############################
+#
+dotnet_naming_rule.public_fields_should_be_pascal_case.severity = error
+dotnet_naming_rule.public_fields_should_be_pascal_case.symbols = public_fields
+dotnet_naming_rule.public_fields_should_be_pascal_case.style = pascal_case
+
+dotnet_naming_symbols.public_fields.applicable_kinds = field
+dotnet_naming_symbols.public_fields.applicable_accessibilities = public
+dotnet_naming_symbols.public_fields.required_modifiers =
+
+dotnet_naming_style.pascal_case.capitalization = PascalCase
+
+############################
+# Code style rules
+############################
+
+# Require "var" for local variables
+dotnet_diagnostic.IDE0008.severity = error
+
+# Require braces for all control statements
+dotnet_diagnostic.SA1503.severity = error
+
+# Prefer explicit type for built-in types (int, string, etc.)
+dotnet_style_predefined_type_for_locals_parameters_members = true:error
+
+# Prefer object/collection initializers
+dotnet_diagnostic.IDE0017.severity = error
+dotnet_diagnostic.IDE0028.severity = error
+
+############################
+# Nullability & safety
+############################
+# Enforce nullability checks
+dotnet_diagnostic.CS8600.severity = error # Converting null literal
+dotnet_diagnostic.CS8602.severity = error # Dereference of possibly null
+dotnet_diagnostic.CS8618.severity = error # Non-nullable field uninitialized
+
+############################
+# Roslynator sample rules
+############################
+# Enforce use of expression-bodied members when possible
+dotnet_diagnostic.RCS1047.severity = suggestion
+
+# Remove unused using directives
+dotnet_diagnostic.RCS1213.severity = error
+
+# Prefer conditional expression over if
+dotnet_diagnostic.RCS1077.severity = suggestion
+
+# Remove unnecessary parentheses
+dotnet_diagnostic.RCS1118.severity = error
+
+############################
+# Misc
+############################
+# Trailing commas in multi-line initializers
+dotnet_diagnostic.IDE1005.severity = error
+dotnet_diagnostic.CA1716.severity = error
+dotnet_diagnostic.CA1711.severity = error
+
+dotnet_diagnostic.CA1848.severity = suggestion
+dotnet_diagnostic.CA1304.severity = suggestion
+dotnet_diagnostic.CA1311.severity = suggestion
+dotnet_diagnostic.RCS1158.severity = suggestion
+dotnet_diagnostic.RCS1194.severity = suggestion
+
+dotnet_diagnostic.RCS1061.severity = none
+dotnet_diagnostic.RCS1110.severity = none
+dotnet_diagnostic.CA1050.severity = none
+
+dotnet_diagnostic.CS8019.severity = error
+
+dotnet_diagnostic.IDE0003.severity = error
+dotnet_diagnostic.IDE0009.severity = error
+
+csharp_style_var_for_built_in_types = true:error
+csharp_style_var_when_type_is_apparent = true:error
+csharp_style_var_elsewhere = true:error
+csharp_style_namespace_declarations = file_scoped
+dotnet_diagnostic.IDE0130.severity = none
+dotnet_diagnostic.IDE0058.severity = none
+dotnet_diagnostic.IDE0046.severity = none
+
+dotnet_diagnostic.CS1591.severity = none
+dotnet_diagnostic.IDE0270.severity = none
+
+dotnet_diagnostic.IDE0305.severity = none
+resharper_place_usings_inside_namespace = false
+
+dotnet_diagnostic.CA1716.severity = none
