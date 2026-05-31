@@ -1,25 +1,32 @@
 using Data;
+using Data.Products;
+using Domain.Products;
 using Microsoft.EntityFrameworkCore;
 
 namespace GraphqlApi.Setup;
 
 public static class DatabaseSetup
 {
-    public static void AddDatabase(this WebApplicationBuilder builder)
+    public static WebApplicationBuilder AddDatabase(this WebApplicationBuilder builder)
     {
         var dbConfig = DatabaseConfig.FromConfiguration(builder.Configuration);
-        var connectionString = dbConfig.GetConnectionString();
+        builder.Services.Configure<DatabaseConfig>(builder.Configuration.GetSection(DatabaseConfig.SectionName));
 
-        builder.Services.AddDbContext<AppDbContext>(options =>
-            options.UseNpgsql(connectionString)
+        builder.Services.AddDbContext<AppDbContext>((options) =>
+            options
+                .UseNpgsql(
+                    dbConfig.GetConnectionString(),
+                    npgsql => npgsql.EnableRetryOnFailure()
+                )
         );
 
-        RegisterRepositories(builder);
+        RegisterRepositories(builder.Services);
+
+        return builder;
     }
 
-    private static void RegisterRepositories(WebApplicationBuilder builder)
+    private static void RegisterRepositories(IServiceCollection services)
     {
-        builder.ToString();
-        // TODO: configure your repositories here
+        services.AddScoped<IProductRepository, ProductRepository>();
     }
 }

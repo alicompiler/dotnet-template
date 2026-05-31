@@ -1,40 +1,46 @@
-using Shared.Exception;
+using GraphqlApi.Exceptions;
 
 namespace GraphqlApi.Setup;
 
 public class DatabaseConfig
 {
+    public const string SectionName = "Database";
+
     public required string Host { get; set; }
+
     public required string DatabaseName { get; set; }
+
     public required string Username { get; set; }
+
     public required string Password { get; set; }
+
     public required int Port { get; set; }
 
-    public void ThrowIfInvalid()
+    private void ThrowIfInvalid()
     {
         if (string.IsNullOrWhiteSpace(Host))
         {
-            throw new ConfigurationException("Host is required.");
+            throw new ConfigurationException("Database:Host is required.");
         }
 
         if (string.IsNullOrWhiteSpace(DatabaseName))
         {
-            throw new ConfigurationException("DatabaseName is required.");
+            throw new ConfigurationException("Database:DatabaseName is required.");
         }
 
         if (string.IsNullOrWhiteSpace(Username))
         {
-            throw new ConfigurationException("Username is required.");
+            throw new ConfigurationException("Database:Username is required.");
         }
 
         if (string.IsNullOrWhiteSpace(Password))
         {
-            throw new ConfigurationException("Password is required.");
+            throw new ConfigurationException("Database:Password is required.");
         }
 
         if (Port <= 0)
         {
-            throw new ConfigurationException("Port must be a positive integer.");
+            throw new ConfigurationException("Database:Port must be a positive integer.");
         }
     }
 
@@ -45,7 +51,7 @@ public class DatabaseConfig
 
     public static DatabaseConfig FromConfiguration(IConfiguration configuration)
     {
-        var dbConfig = configuration.GetSection("Database").Get<DatabaseConfig>();
+        var dbConfig = configuration.GetSection(SectionName).Get<DatabaseConfig>();
         if (dbConfig is null)
         {
             throw new ConfigurationException("Database configuration section is missing or invalid.");

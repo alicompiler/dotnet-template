@@ -1,0 +1,15 @@
+**/bin/
+**/obj/
+**/.vs/
+**/.vscode/
+**/.idea/
+**/*.user
+**/TestResults/
+.git/
+.github/
+**/.DS_Store
+**/*.md
+docker-compose*.yml
+Dockerfile*
+.dockerignore
+.gitignore

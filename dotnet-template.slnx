@@ -7,5 +7,4 @@
   <Project Path="Data/Data.csproj" />
   <Project Path="Domain.Tests/Domain.Tests.csproj" />
   <Project Path="Domain/Domain.csproj" />
-  <Project Path="Shared/Shared.csproj" />
 </Solution>
