@@ -1,24 +1,25 @@
 FROM mcr.microsoft.com/dotnet/sdk:10.0
 WORKDIR /src
 
-# Copy solution/project files first for layer caching
+# Which API project to build/run (RestApi or GraphqlApi).
+ARG PROJECT=RestApi
+
+# Copy solution + build configuration first for layer caching.
 COPY *.slnx ./
-COPY Directory.Build.props ./
+COPY Directory.Build.props Directory.Packages.props global.json dotnet-tools.json ./
 COPY Domain/*.csproj Domain/
 COPY Data/*.csproj Data/
-COPY RestApi.Tests/*.csproj RestApi.Tests/
-COPY GraphqlApi.Tests/*.csproj GraphqlApi.Tests/
-COPY Domain.Tests/*.csproj Domain.Tests/
-COPY Data.Tests/*.csproj Data.Tests/
+COPY RestApi/*.csproj RestApi/
+COPY GraphqlApi/*.csproj GraphqlApi/
 
-# Restore dependencies
-RUN dotnet restore RestApi/RestApi.csproj
+# Restore the local tools (dotnet-ef) and the selected project's dependencies.
+RUN dotnet tool restore
+RUN dotnet restore ${PROJECT}/${PROJECT}.csproj
 
-# Copy remaining source
+# Copy the remaining source.
 COPY . .
 
-WORKDIR /src/Api
-
+ENV PROJECT=${PROJECT}
 EXPOSE 5000
 
-CMD ["dotnet", "run", "--urls", "http://+:5000"]
+CMD dotnet run --no-launch-profile --project ${PROJECT} --urls http://+:5000
