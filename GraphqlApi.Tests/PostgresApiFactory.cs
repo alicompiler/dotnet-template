@@ -3,7 +3,6 @@ using Data;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Npgsql;
 using Testcontainers.PostgreSql;
@@ -22,6 +21,18 @@ public sealed class PostgresApiFactory : WebApplicationFactory<ApiMarker>, IAsyn
     {
         await _container.StartAsync();
 
+        // The API binds and validates the Database configuration eagerly while the
+        // builder is being set up (before WebApplication.Build), so overrides supplied
+        // through ConfigureAppConfiguration would arrive too late. Environment variables
+        // are read eagerly by WebApplication.CreateBuilder, so set them before the host
+        // is first resolved below.
+        var connectionString = new NpgsqlConnectionStringBuilder(_container.GetConnectionString());
+        Environment.SetEnvironmentVariable("Database__Host", connectionString.Host);
+        Environment.SetEnvironmentVariable("Database__Port", connectionString.Port.ToString(CultureInfo.InvariantCulture));
+        Environment.SetEnvironmentVariable("Database__Username", connectionString.Username);
+        Environment.SetEnvironmentVariable("Database__Password", connectionString.Password);
+        Environment.SetEnvironmentVariable("Database__DatabaseName", connectionString.Database);
+
         using var scope = Services.CreateScope();
         var context = scope.ServiceProvider.GetRequiredService<AppDbContext>();
         await context.Database.MigrateAsync();
@@ -30,17 +41,6 @@ public sealed class PostgresApiFactory : WebApplicationFactory<ApiMarker>, IAsyn
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         builder.UseEnvironment("Testing");
-
-        var connectionString = new NpgsqlConnectionStringBuilder(_container.GetConnectionString());
-        builder.ConfigureAppConfiguration(config => config.AddInMemoryCollection(
-            new Dictionary<string, string?>
-            {
-                ["Database:Host"] = connectionString.Host,
-                ["Database:Port"] = connectionString.Port.ToString(CultureInfo.InvariantCulture),
-                ["Database:Username"] = connectionString.Username,
-                ["Database:Password"] = connectionString.Password,
-                ["Database:DatabaseName"] = connectionString.Database,
-            }));
     }
 
     async Task IAsyncLifetime.DisposeAsync()
